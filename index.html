@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLYE Immuno150</title>
+<style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background-color: #faf9f7; color: #333; }
+    header { background: linear-gradient(90deg, #4caf50, #81c784); color: white; padding: 10px 20px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    header img { height: 40px; margin-right: 10px; }
+    header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+    main { padding: 20px; max-width: 900px; margin: auto; line-height: 1.6; }
+    .product-img { width: 100%; max-width: 400px; display: block; margin: 20px auto; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h2 { color: #2e7d32; text-align: center; }
+    .price { font-size: 26px; color: #e64a19; margin: 15px 0; font-weight: bold; text-align: center; }
+    .buy-btn { background: #ff7043; color: white; padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer; font-size: 18px; transition: background 0.3s; }
+    .buy-btn:hover { background: #f4511e; }
+    footer { background: #f1f1f1; padding: 12px 20px; text-align: center; margin-top: 30px; font-size: 14px; color: #555; }
+
+    /* 好评区 */
+    .reviews { margin: 30px 0; }
+    .review-card { background: white; border-left: 5px solid #4caf50; padding: 12px 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .review-author { font-weight: bold; color: #2e7d32; }
+    .review-text { margin-top: 4px; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+             background-color: rgba(0,0,0,0.4); }
+    .modal-content { background: white; margin: 15% auto; padding: 20px; border: none; width: 300px; text-align: center; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .close { float: right; font-size: 20px; cursor: pointer; color: #888; }
+    .close:hover { color: #000; }
+    input[type=number] { width: 80px; padding: 5px; text-align: center; margin-top: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<!-- 顶部LOGO和导航 -->
+<header>
+    <img src="3.webp" alt="SLYE Logo">
+    <h1>SLYE Immuno150</h1>
+</header>
+
+<!-- 产品展示 -->
+<main>
+    <img src="12.jpg" alt="Immuno150 Product" class="product-img">
+    <h2>IMMUNO 150 THE ULTIMATE IMMUNE BOOSTER</h2>
+    <p style="text-align:center;"><strong>Long shelf life:</strong> expires 2027</p>
+    <div class="price">$30</div>
+    <div style="text-align:center;">
+        <button class="buy-btn" id="buyNowBtn">Buy Now</button>
+    </div>
+
+    <!-- 好评区 -->
+    <div class="reviews">
+        <div class="review-card"><span class="review-author">MK</span> — <span class="review-text">Great product!</span></div>
+        <div class="review-card"><span class="review-author">Tracy</span> — <span class="review-text">It works</span></div>
+        <div class="review-card"><span class="review-author">Christine S</span> — <span class="review-text">This stuff is LEGIT!</span></div>
+        <div class="review-card"><span class="review-author">John Drotar</span> — <span class="review-text">It actually worked in just a few days and we feel great!!!!</span></div>
+        <div class="review-card"><span class="review-author">Olga</span> — <span class="review-text">I take it in the morning with breakfast — just like experts recommend.</span></div>
+    </div>
+
+    <h3>Descriptions</h3>
+    <p><strong>Everything Your Body Needs:</strong> Immuno 150 is a convenient and affordable, all-in one complete mineral and vitamin complex for all age groups that includes 70 minerals with 80 nutrients that promote energy, immunity, and optimal vitality. 30 servings per bottle.</p>
+    <p><strong>Plant-Sourced Essential Minerals:</strong> Contains 70 hydrophilic minerals for vital building blocks, plus Omega 3-6-9 EFAs, CoQ10 and more to support joints, vision, and circulatory wellness, creating a strong foundation for overall well-being.</p>
+    <p><strong>Antioxidant Power for Immune Support:</strong> Vitamins A, C, and E support immune function, while 9 antioxidant superfruits combat free radicals. High ORAC Antioxidant Value of 42,000+ offers enhanced oxidative protection.</p>
+    <p><strong>Focused Nutrients for Targeted Wellness:</strong> CoQ10 supports cellular renewal, lutein and lycopene support vision, while Vitamin B12 aids in supporting the brain and liver. Amino acids support protein metabolism.</p>
+    <p><strong>Pure Ingredients for Balanced Nutrition:</strong> Helps maintain balanced blood sugar with plant-based ingredients. USDA Organic, Non-GMO, Kosher and Gluten-Free formula with no added sugar, salt, wheat, shellfish, or preservatives.</p>
+    <p><strong>Suggested Use:</strong> Adults take one serving (five capsules) of Immuno 150 dietary supplement. Children take one capsule per 20 pounds of body weight. Incorporate into your daily health regimen for best results.</p>
+    <p><strong>Official Product of Exceptional Health Products Brand:</strong> Since 1983, Exceptional Health Products has been providing expertly formulated supplements made with 70 plant-derived minerals and additional high-quality ingredients to address nutritional needs.</p>
+</main>
+
+<!-- 底部联系方式 -->
+<footer>
+    Contact: dougiegreen6@outlook.com, (646) 895-6789
+</footer>
+
+<!-- 付款弹窗 -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h3>Pay with PayPal</h3>
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" value="1" min="1">
+        <p>Total: <span id="totalAmount">$30</span></p>
+        <button id="payNowBtn" class="buy-btn">Pay Now</button>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById("paymentModal");
+    const buyNowBtn = document.getElementById("buyNowBtn");
+    const closeModal = document.getElementById("closeModal");
+    const quantityInput = document.getElementById("quantity");
+    const totalAmount = document.getElementById("totalAmount");
+    const payNowBtn = document.getElementById("payNowBtn");
+
+    buyNowBtn.onclick = () => modal.style.display = "block";
+    closeModal.onclick = () => modal.style.display = "none";
+    window.onclick = (event) => { if (event.target == modal) modal.style.display = "none"; }
+
+    quantityInput.oninput = () => {
+        let qty = parseInt(quantityInput.value) || 1;
+        if (qty < 1) qty = 1;
+        totalAmount.textContent = "$" + (qty * 30);
+    };
+
+    payNowBtn.onclick = () => {
+        const qty = parseInt(quantityInput.value) || 1;
+        const amount = qty * 30;
+        const paypalEmail = "yesongliang620@gmail.com";
+        const url = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(paypalEmail)}&item_name=SLYE+Immuno150&amount=${amount}&currency_code=USD`;
+        window.location.href = url;
+    };
+</script>
+
+</body>
+</html>
